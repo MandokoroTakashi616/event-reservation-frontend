@@ -1,36 +1,70 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# イベント予約管理システム
 
-## Getting Started
+## プロジェクト概要
+このプロジェクトは、イベントの作成・管理・予約が行えるWebアプリケーションです。管理者はイベントの作成・編集・削除ができ、一般ユーザーは公開されたイベントを閲覧・予約できます。
 
-First, run the development server:
+## 主な機能
+- イベント一覧表示（一般ユーザー向け）
+- イベント詳細表示
+- イベントの作成・編集・削除（管理者機能）
+- イベントの検索・フィルタリング
+- ログイン機能
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+## 技術スタック
+- **フロントエンド**: 
+  - Next.js 15.5.3 (React 19.1.0)
+  - TypeScript
+  - Tailwind CSS
+- **バックエンド**: REST API (ポート8080で動作)
+- **認証**: Cookieベースのセッション管理
+- **スタイリング**: 
+  - Tailwind CSS
+  - レスポンシブデザイン対応
+
+## プロジェクト構成
+```
+src/
+├── app/ 
+│ ├── admin/ # 管理者用ルート 
+│ │ └── events/ # イベント管理 
+│ │ ├── [id]/ # 個別イベント 
+│ │ │ ├── edit # 編集ページ 
+│ │ │ └── page.tsx # 詳細ページ 
+│ │ ├── create/ # 新規作成 
+│ │ └── page.tsx # 一覧ページ 
+│ ├── login/ # ログインページ 
+│ └── page.tsx # トップページ（一般向けイベント一覧） 
+└── lib/ 
+└── api.ts # APIクライアント
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## 開発環境のセットアップ
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### 前提条件
+- Node.js (v16以上推奨)
+- npm または yarn
+- バックエンドサーバー (ポート8080)
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+### インストール
+```bash
+# 依存パッケージのインストール
+npm install
+# または
+yarn install
 
-## Learn More
+# 開発サーバーの起動
+npm run dev
+# または
+yarn dev
 
-To learn more about Next.js, take a look at the following resources:
+# ビルドと起動
+npm run build
+# または
+yarn build
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+npm run start
+# または
+yarn start
+```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
 
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
