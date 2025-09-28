@@ -1,8 +1,10 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import { Calendar, Users, Home, Menu, X } from "lucide-react";
+import { useRouter } from "next/navigation";
+import LogoutButton from "@/components/LogoutButton";
 
 export default function AdminLayout({
   children,
@@ -10,6 +12,24 @@ export default function AdminLayout({
   children: React.ReactNode;
 }) {
   const [isOpen, setIsOpen] = useState(false);
+  const router = useRouter();
+
+  useEffect(() => {
+    // Admin-only guard
+    const userStr = typeof window !== "undefined" ? localStorage.getItem("user") : null;
+    if (!userStr) {
+      router.replace("/login");
+      return;
+    }
+    try {
+      const user = JSON.parse(userStr);
+      if (user?.role !== "ADMIN") {
+        router.replace("/");
+      }
+    } catch {
+      router.replace("/login");
+    }
+  }, [router]);
 
   return (
     <div className="flex min-h-screen">
@@ -62,6 +82,9 @@ export default function AdminLayout({
             </li>
           </ul>
         </nav>
+        <div className="p-4 border-t border-gray-700">
+          <LogoutButton className="w-full bg-red-500 hover:bg-red-600 text-white py-2 rounded" />
+        </div>
       </aside>
 
       {/* トグルボタン */}
@@ -79,3 +102,4 @@ export default function AdminLayout({
     </div>
   );
 }
+

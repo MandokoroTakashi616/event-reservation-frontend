@@ -41,7 +41,7 @@ interface LoginResponse {
   
       // roleごとにリダイレクト先を切り替え
       if (data.user.role === "ADMIN") {
-        router.push("/admin/users");
+        router.push("/admin/events");
       } else {
         router.push("/");
       }
