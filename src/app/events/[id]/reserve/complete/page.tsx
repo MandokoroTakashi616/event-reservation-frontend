@@ -9,13 +9,11 @@ export default function ReservationCompletePage() {
         予約が完了しました！
       </h1>
       <p className="text-gray-700 mb-6">
-        ご予約ありがとうございます。マイページで予約状況を確認できます。
+        ご予約ありがとうございます。予約一覧から内容をご確認いただけます。
       </p>
 
-      <Link href="/#">
-        <button className="px-6 py-3 bg-blue-600 text-white rounded hover:bg-blue-700">
-          マイ予約一覧を見る
-        </button>
+      <Link href="/reservations" className="inline-block px-6 py-3 bg-blue-600 text-white rounded hover:bg-blue-700">
+        予約一覧へ
       </Link>
     </div>
   );

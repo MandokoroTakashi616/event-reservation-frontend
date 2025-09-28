@@ -52,8 +52,12 @@ export default function ReservePage() {
 
   const handleReserve = async () => {
     try {
+      const userStr = localStorage.getItem("user");
+      if (!userStr) throw new Error("未ログインのため予約できません");
+      const user = JSON.parse(userStr);
+
       const reservation: Partial<Reservation> = {
-        userId: 1, // 仮ユーザー
+        userId: user.id,
         eventId: event.id,
       };
 

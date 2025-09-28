@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import { Calendar, Users, Home, Menu, X } from "lucide-react";
+import { Calendar, Users, Home, Menu, X, ListChecks } from "lucide-react";
 import { useRouter } from "next/navigation";
 import LogoutButton from "@/components/LogoutButton";
 
@@ -68,6 +68,16 @@ export default function AdminLayout({
               >
                 <Calendar className="w-5 h-5" />
                 イベント管理
+              </Link>
+            </li>
+            <li>
+              <Link
+                href="/admin/reservations"
+                className="flex items-center gap-2 p-2 rounded hover:bg-gray-700"
+                onClick={() => setIsOpen(false)}
+              >
+                <ListChecks className="w-5 h-5" />
+                予約一覧
               </Link>
             </li>
             <li>
