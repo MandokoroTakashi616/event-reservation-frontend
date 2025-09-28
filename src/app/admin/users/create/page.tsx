@@ -82,13 +82,22 @@ export default function AdminCreateUserPage() {
             <option value="ADMIN">管理者</option>
           </select>
         </div>
+        <div className="flex justify-between">
+          <button
+            type="submit"
+            className="bg-blue-500 text-white px-4 py-2 rounded"
+          >
+            作成
+          </button>
 
-        <button
-          type="submit"
-          className="w-full py-2 bg-green-600 text-white rounded hover:bg-green-700"
-        >
-          作成
-        </button>
+          <button
+            type="button"
+            onClick={() => router.back()}
+            className="bg-gray-500 text-white px-4 py-2 rounded"
+          >
+            戻る
+          </button>
+        </div>
       </form>
 
       {message && <p className="mt-4 text-center text-red-600">{message}</p>}

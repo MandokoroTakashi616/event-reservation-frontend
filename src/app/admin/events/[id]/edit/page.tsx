@@ -10,6 +10,8 @@ interface Event {
   title: string;
   description: string;
   date: string;
+  location: string;
+  capacity: number;
 }
 
 export default function EditEventPage() {
@@ -21,15 +23,20 @@ export default function EditEventPage() {
   const [title, setTitle] = useState("");
   const [description, setDescription] = useState("");
   const [date, setDate] = useState("");
+  const [location, setLocation] = useState("");
+  const [capacity, setCapacity] = useState(0);
 
   useEffect(() => {
     const fetchEvent = async () => {
       const data = await apiGet<Event>(`/events/${id}`);
+      console.log(data)
       if (data) {
         setEvent(data);
         setTitle(data.title);
         setDescription(data.description);
         setDate(data.date);
+        setLocation(data.location);
+        setCapacity(data.capacity);
       }
     };
     fetchEvent();
@@ -43,6 +50,8 @@ export default function EditEventPage() {
       title,
       description,
       date,
+      location,
+      capacity,
     };
     try {
       await apiPut(`/events/${id}`, param);
@@ -80,19 +89,50 @@ export default function EditEventPage() {
         <div>
           <label className="block mb-1">日付</label>
           <input
-            type="date"
+            type="datetime-local"
+            step="1"
             value={date}
             onChange={(e) => setDate(e.target.value)}
             className="w-full border rounded p-2"
             required
           />
         </div>
-        <button
-          type="submit"
-          className="bg-blue-600 text-white px-4 py-2 rounded"
-        >
-          更新
-        </button>
+        <div>
+          <label className="block mb-1">場所</label>
+          <input
+            type="text"
+            value={location}
+            onChange={(e) => setLocation(e.target.value)}
+            className="w-full border rounded p-2"
+            required
+          />
+        </div>
+        <div>
+          <label className="block mb-1">定員</label>
+          <input
+            type="number"
+            value={capacity}
+            onChange={(e) => setCapacity(e.target.value)}
+            className="w-full border rounded p-2"
+            required
+          />
+        </div>
+        <div className="flex justify-between">
+          <button
+            type="submit"
+            className="bg-blue-500 text-white px-4 py-2 rounded"
+          >
+            更新
+          </button>
+
+          <button
+            type="button"
+            onClick={() => router.back()}
+            className="bg-gray-500 text-white px-4 py-2 rounded"
+          >
+            戻る
+          </button>
+        </div>
       </form>
     </div>
   );

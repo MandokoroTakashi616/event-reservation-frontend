@@ -64,15 +64,24 @@ export default function EventDetailPage() {
           <span className="font-semibold">主催者ID:</span> {event.organizerId}
         </p>
       </div>
-
-      <Link href={`/admin/events/${event.id}/edit`}>
-        <button className="mt-6 bg-blue-500 text-white px-4 py-2 rounded hover:bg-blue-600">
-          編集する
+      <div className="flex space-x-2">
+        <Link href={`/admin/events/${event.id}/edit`}>
+          <button className="mt-6 bg-blue-500 text-white px-4 py-2 rounded hover:bg-blue-600">
+            編集
+          </button>
+        </Link>
+        <button onClick={handleDelete} className="mt-6 bg-red-500 text-white px-4 py-2 rounded hover:bg-red-600">
+          削除
         </button>
-      </Link>
-      <button onClick={handleDelete} className="mt-6 bg-red-500 text-white px-4 py-2 rounded hover:bg-red-600">
-        削除する
-      </button>
+        <button
+          type="button"
+          onClick={() => router.back()}
+          className="mt-6 bg-gray-500 text-white px-4 py-2 rounded hover:bg-red-600"
+        >
+          戻る
+        </button>
+      </div>
+
     </div>
   );
 }

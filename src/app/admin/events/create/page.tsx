@@ -97,12 +97,23 @@ export default function NewEventPage() {
           />
         </div>
 
-        <button
-          type="submit"
-          className="bg-blue-500 text-white px-4 py-2 rounded"
-        >
-          作成
-        </button>
+        <div className="flex justify-between">
+          <button
+            type="submit"
+            className="bg-blue-500 text-white px-4 py-2 rounded"
+          >
+            作成
+          </button>
+
+          <button
+            type="button"
+            onClick={() => router.back()}
+            className="bg-gray-500 text-white px-4 py-2 rounded"
+          >
+            戻る
+          </button>
+        </div>
+
       </form>
     </div>
   );

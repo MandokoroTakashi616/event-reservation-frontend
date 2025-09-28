@@ -3,12 +3,15 @@
 
 import { useEffect, useState } from "react";
 import { apiGet } from "@/lib/api";
-import Link from "next/link";
+import Link from "next/link"
+import { useRouter } from "next/navigation";
+
 
 export default function AdminEventsPage() {
   const [events, setEvents] = useState<Event[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
+  const router = useRouter();
 
   interface Event {
     id: number;
@@ -31,12 +34,17 @@ export default function AdminEventsPage() {
   if (error) return <p>Error: {error}</p>;
 
   return (
-    <div className="p-6">
-      <h1 className="text-2xl font-bold mb-4">管理者用イベント一覧</h1>
-      <Link href="/admin/events/create" className="text-blue-600 hover:underline">
-        新規イベント作成
-      </Link>
-      <table className="w-full border-collapse border border-gray-300">
+    <div className="p-6 max-w-4xl mx-auto">
+      <div className="flex justify-between items-center mb-4">
+          <h1 className="text-2xl font-bold">イベント管理</h1>
+          <button
+          onClick={() => router.push("/admin/events/create")}
+          className="px-4 py-2 bg-green-600 text-white rounded hover:bg-green-700"
+          >
+          新規作成
+          </button>
+      </div>
+      <table className="table-auto border-collapse border border-gray-300 mx-auto">
         <thead className="bg-gray-100">
           <tr>
             <th className="border px-4 py-2">ID</th>
@@ -56,7 +64,7 @@ export default function AdminEventsPage() {
               <td className="border px-4 py-2">{event.location}</td>
               <td className="border px-4 py-2">{event.capacity}</td>
               <td className="border px-4 py-2">
-                <Link href={`/admin/events/${event.id}`} className="text-blue-600 hover:underline">
+                <Link href={`/admin/events/${event.id}`} className="px-2 py-1 bg-yellow-500 text-white rounded hover:bg-yellow-600">
                     詳細
                 </Link>
               </td>
